@@ -185,6 +185,7 @@ proyecto-bi-bigdata/
 │   ├── ETL_CARGA.sql                 # ETL de 8 pasos con calidad de datos, TRY/CATCH y bitácora
 │   ├── ejecutar_etl.bat              # Ejecuta el ETL con sqlcmd (sin abrir SSMS)
 │   ├── programar_etl.bat             # Programa el ETL todos los días a las 23:00
+│   ├── experimentos/                 # Scripts de EXP-01 a EXP-05 (SQL y PowerShell) y sus resultados
 │   ├── fuentes/
 │   │   ├── estadias.txt              # 9 036 estadías (separador |)
 │   │   ├── consumos.txt              # 7 096 consumos (separador |)
@@ -201,7 +202,8 @@ proyecto-bi-bigdata/
 ├── docs/
 │   ├── Informe_Proyecto_Final_Grupo04.docx / .pdf     # Informe técnico (8 capítulos)
 │   ├── Presentacion_BI_Grupo04.pptx                   # Presentación (5 minutos)
-│   └── Procedimiento_Replicacion_Grupo04.docx / .pdf  # Manual paso a paso
+│   ├── Procedimiento_Replicacion_Grupo04.docx / .pdf  # Manual paso a paso
+│   └── Procedimiento_Experimentos_Grupo04.docx / .pdf # Procedimiento detallado de los 11 experimentos
 ├── src/                              # Aplicación Estadía (sistema fuente)
 ├── scripts/crear-usuario.sh          # Genera un usuario con contraseña cifrada (BCrypt)
 ├── .github/workflows/
@@ -559,7 +561,9 @@ Además, en 2026 creció la participación de los segmentos de mayor riesgo: el 
 
 ## 14. Experimentación
 
-**Pregunta principal:** ¿qué características de la reserva están asociadas a la no-llegada de huéspedes, y explica su evolución la caída de reservas de 2026 frente a 2024–2025?
+**Pregunta principal:** ¿qué características de la reserva están asociadas a la no-llegada de huéspedes y a la caída de reservas de 2026 frente a 2024–2025, y en qué medida la solución de BI y la solución Big Data permiten identificarlas de forma exacta, confiable y escalable?
+
+Son **11 experimentos**: 5 de BI y 6 de Big Data. Cada integrante es responsable de uno de BI y uno de Big Data. El paso a paso de cada uno (comandos, resultado esperado y criterio) está en [`docs/Procedimiento_Experimentos_Grupo04.pdf`](docs/Procedimiento_Experimentos_Grupo04.pdf).
 
 | Experimento | Hipótesis | Resultado |
 |---|---|---|
@@ -567,6 +571,7 @@ Además, en 2026 creció la participación de los segmentos de mayor riesgo: el 
 | **EXP-02 (rendimiento)** | El ETL crece de forma casi lineal y tarda menos de 5 s con 15 000 estadías | ✅ 3.46 s con 15 000 estadías |
 | **EXP-03 (calidad)** | Las reglas detectan el 100 % de los registros defectuosos | ✅ 14 de 14 detectados; un archivo faltante queda como ERROR sin detener el ETL |
 | **EXP-04 (exactitud)** | Los indicadores coinciden entre SQL y Power BI | ✅ Diferencia 0 |
+| **EXP-05 (diseño de consultas)** | Escribir las reglas R08 y R09 con `NOT EXISTS` reduce el paso de calidad ≥ 50 % frente a `NOT IN`, con el mismo resultado | ✅ 18.23 s → 1.12 s con 9 036 estadías y 27.68 s → 1.64 s con 15 000 (−94 %) |
 
 **EXP-02 — rendimiento del ETL por volumen** (media de 3 repeticiones):
 
@@ -580,7 +585,33 @@ Además, en 2026 creció la participación de los segmentos de mayor riesgo: el 
 | 9 036 | 2.44 s | 2.08 s | 1.16 s | 0.48 s | ≈ 3 700 |
 | 15 000 | 3.46 s | 3.16 s | 1.80 s | 0.79 s | ≈ 4 340 |
 
-Al multiplicar el volumen por 30 (de 500 a 15 000) la duración solo se multiplica por 5, porque hay un costo fijo de alrededor de medio segundo. El paso más costoso es la calidad de datos; reemplazar `NOT IN` por `NOT EXISTS` en sus reglas redujo ese paso de 21.7 s a 1.2 s (−94 %).
+Al multiplicar el volumen por 30 (de 500 a 15 000) la duración solo se multiplica por 5, porque hay un costo fijo de alrededor de medio segundo. El paso más costoso es la calidad de datos; el EXP-05 muestra que escribir sus reglas con `NOT EXISTS` en lugar de `NOT IN` reduce ese paso en 94 %.
+
+**Cómo ejecutar los experimentos de BI** (carpeta [`bi/experimentos/`](bi/experimentos)):
+
+```powershell
+# EXP-01 y EXP-04: consultas sobre hotel_dw
+sqlcmd -S localhost -E -C -f 1252 -i biexperimentosexp01_no_llegada_segmentos.sql
+sqlcmd -S localhost -E -C -f 1252 -i biexperimentosexp04_indicadores_sql.sql
+
+# EXP-02, EXP-03 y EXP-05: sobre una base temporal (hotel_dw_prueba) que el script crea y elimina
+powershell -ExecutionPolicy Bypass -File biexperimentosexperimentos_bi.ps1 -Experimento EXP02
+powershell -ExecutionPolicy Bypass -File biexperimentosexperimentos_bi.ps1 -Experimento EXP03
+powershell -ExecutionPolicy Bypass -File biexperimentosexperimentos_bi.ps1 -Experimento EXP05
+```
+
+Los resultados quedan en [`bi/experimentos/resultados/`](bi/experimentos/resultados). Una réplica del 01/12/2026 dio valores cercanos a los originales (EXP-02: 3.12 s con 15 000 estadías; EXP-03: los mismos 14 registros detectados).
+
+**Responsables:**
+
+| Integrante | BI | Big Data |
+|---|---|---|
+| Ayala Hernandez, Gerardo | EXP-01 | EXP-BD-01 |
+| Bringas Veramendi, Julio Cesar Ricardo | EXP-02 | EXP-BD-02 |
+| Osorio Carbajal, Mijai | EXP-03 | EXP-BD-03 |
+| Racchumi Julon, Yeremi Adrian | EXP-04 | EXP-BD-04 |
+| Valencia Amancio, Alex | EXP-05 | EXP-BD-05 |
+| Todo el equipo (adicional) | — | EXP-BD-06 |
 
 Entorno de las pruebas: AMD Ryzen 7 7730U (8 núcleos), 32 GB de RAM, Windows 11, SQL Server 2025 Developer.
 
@@ -797,17 +828,18 @@ Pruebas unitarias (con y sin Mockito) y de integración (MockMvc contra SQL Serv
 | Informe técnico (8 capítulos) | [`docs/Informe_Proyecto_Final_Grupo04.pdf`](docs/Informe_Proyecto_Final_Grupo04.pdf) · [`.docx`](docs/Informe_Proyecto_Final_Grupo04.docx) |
 | Presentación (5 minutos) | [`docs/Presentacion_BI_Grupo04.pptx`](docs/Presentacion_BI_Grupo04.pptx) |
 | Procedimiento de replicación (manual de instalación y ejecución) | [`docs/Procedimiento_Replicacion_Grupo04.pdf`](docs/Procedimiento_Replicacion_Grupo04.pdf) · [`.docx`](docs/Procedimiento_Replicacion_Grupo04.docx) |
+| Procedimiento de experimentos (paso a paso de los 11 experimentos) | [`docs/Procedimiento_Experimentos_Grupo04.pdf`](docs/Procedimiento_Experimentos_Grupo04.pdf) · [`.docx`](docs/Procedimiento_Experimentos_Grupo04.docx) |
 
 | Código | Evidencia | Ubicación |
 |---|---|---|
 | E-01 | Dataset original | [`bd/respaldo_bd_actual.sql`](bd/respaldo_bd_actual.sql) |
 | E-02 | Dataset procesado | `hotel_dw` (tablas `fact_estadia`, dimensiones, `etl_calidad`) |
 | E-05 | Arquitectura y esquema de datos | Secciones 4 y 7 de este README; informe, figuras 1 y 2 |
-| E-06 | Scripts y notebooks | [`bi/crear_datamart.sql`](bi/crear_datamart.sql), [`bi/ETL_CARGA.sql`](bi/ETL_CARGA.sql), [`bi/*.bat`](bi), [`bi/fuentes/`](bi/fuentes); [`bigdata/notebooks/`](bigdata/notebooks), [`bigdata/databricks.yml`](bigdata/databricks.yml), [`bigdata/dashboard/`](bigdata/dashboard) |
+| E-06 | Scripts y notebooks | [`bi/crear_datamart.sql`](bi/crear_datamart.sql), [`bi/ETL_CARGA.sql`](bi/ETL_CARGA.sql), [`bi/*.bat`](bi), [`bi/fuentes/`](bi/fuentes), [`bi/experimentos/`](bi/experimentos); [`bigdata/notebooks/`](bigdata/notebooks), [`bigdata/databricks.yml`](bigdata/databricks.yml), [`bigdata/dashboard/`](bigdata/dashboard) |
 | E-07 | Resultados de la solución BI | [`bi/powerbi/TunkiLodge_BI.pbip`](bi/powerbi/TunkiLodge_BI.pbip); informe, figuras 3 a 5 |
 | E-08 | Resultados de la solución Big Data | Tablas `tunki_silver.calidad`, `tunki_gold.*` y `tunki_gold.experimentos`; dashboard *Tunki Lodge - Reservas y no-llegada*; informe, sección 6.3 y figuras 6 a 9; capturas en [`bigdata/evidencias/`](bigdata/evidencias) |
-| E-09 | Comparación de escenarios | Sección 14 de este README; informe, secciones 6.3 y 6.5 |
-| E-10 | Logs | Tablas `etl_log` y `etl_calidad`; `bi/logs/ultima_ejecucion.log` |
+| E-09 | Comparación de escenarios | Sección 14 de este README; informe, secciones 6.3 y 6.5; [`bi/experimentos/resultados/`](bi/experimentos/resultados) |
+| E-10 | Logs | Tablas `etl_log` y `etl_calidad`; `bi/logs/ultima_ejecucion.log`; [`bi/experimentos/resultados/`](bi/experimentos/resultados) |
 | E-12 | Retroalimentación y mejoras | Historial de pull requests del repositorio |
 | E-14 | Solución Big Data funcional | Workflow [`pipeline-databricks`](.github/workflows/deploy-bundle.yml) (pestaña Actions), Jobs y dashboard de Databricks; capturas en [`bigdata/evidencias/`](bigdata/evidencias) |
 

@@ -1,0 +1,10 @@
+EXP-05 - Paso 6 (calidad) con NOT EXISTS frente a NOT IN (2026-12-01 12:43, 3 repeticiones, con calentamiento)
+
+ Lote Variante   Paso 6 medio Desv.  Rango           ETL completo R08 R09 Hechos
+ ---- --------   ------------ -----  -----           ------------ --- --- ------
+ 9036 NOT EXISTS 1.12 s       0.01 s 1.11 s–1.13 s   2.36 s         0   0   9036
+ 9036 NOT IN     18.23 s      0.25 s 18.07 s–18.51 s 19.54 s        0   0   9036
+15000 NOT EXISTS 1.64 s       0.07 s 1.57 s–1.70 s   3.29 s         0   0  15000
+15000 NOT IN     27.68 s      0.73 s 26.84 s–28.11 s 32.59 s        0   0  15000
+
+
