@@ -1,20 +1,6 @@
 {
   "datasets": [
     {
-      "name": "exp01",
-      "displayName": "EXP-01 no-llegada por segmento",
-      "queryLines": [
-        "SELECT * FROM VALUES ('Lejana', 15.2, '2024-2026'), ('Extranjero', 14.6, '2024-2026'), ('Lima', 8.6, '2024-2026'), ('Cercana', 4.5, '2024-2026'), ('Efectivo', 13.5, '2024-2026'), ('Tarjeta', 8.3, '2024-2026'), ('Transferencia', 6.8, '2024-2026'), ('Lejana', 21.5, 'Solo 2026'), ('Extranjero', 20.5, 'Solo 2026'), ('Lima', 12, 'Solo 2026'), ('Cercana', 6.9, 'Solo 2026'), ('Efectivo', 19.8, 'Solo 2026'), ('Tarjeta', 12.4, 'Solo 2026'), ('Transferencia', 7.7, 'Solo 2026') AS t(segmento, no_llegada_pct, periodo)"
-      ]
-    },
-    {
-      "name": "exp01_brecha",
-      "displayName": "EXP-01 brecha",
-      "queryLines": [
-        "SELECT * FROM VALUES (10.7) AS t(brecha_pp)"
-      ]
-    },
-    {
       "name": "exp_bd01",
       "displayName": "EXP-BD-01 escalabilidad",
       "queryLines": [
@@ -32,15 +18,15 @@
   "pages": [
     {
       "name": "experimentos",
-      "displayName": "Experimentos EXP-01 y EXP-BD-01",
+      "displayName": "EXP-BD-01",
       "layout": [
         {
           "widget": {
             "name": "texto_1",
             "multilineTextboxSpec": {
               "lines": [
-                "## Ayala Hernandez, Gerardo · EXP-01 y EXP-BD-01\n",
-                "Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.\n"
+                null,
+                "Experimento de Big Data. Datos: última ejecución del Job de experimentos (tunki_gold.experimentos).\n"
               ]
             }
           },
@@ -56,25 +42,6 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-01 · BI\n",
-                "**Objetivo:** identificar qué segmentos concentran la no-llegada y si crecieron en 2026.\n",
-                "**Indicador:** brecha (pp) = % no-llegada del segmento de mayor riesgo − % del de menor riesgo. Meta: ≥ 10 pp.\n",
-                "**Resultado:** 10.7 pp por zona (14.6 pp en 2026). Cumple.\n"
-              ]
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "texto_3",
-            "multilineTextboxSpec": {
-              "lines": [
                 "## EXP-BD-01 · Big Data\n",
                 "**Objetivo:** medir cómo escala el procesamiento en Spark al multiplicar el volumen de ×1 a ×300.\n",
                 "**Indicador:** crecimiento = tiempo de limpieza + KPIs con ×300 / con ×1. Meta: < 300 y < 10 s.\n",
@@ -83,55 +50,15 @@
             }
           },
           "position": {
-            "x": 3,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "tarjeta_4",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp01_brecha",
-                  "fields": [
-                    {
-                      "name": "brecha_pp",
-                      "expression": "`brecha_pp`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "widgetType": "counter",
-              "encodings": {
-                "value": {
-                  "fieldName": "brecha_pp",
-                  "displayName": "Brecha por zona de origen (pp)"
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "Brecha por zona de origen (pp)"
-              }
-            }
-          },
-          "position": {
             "x": 0,
-            "y": 5,
-            "width": 3,
+            "y": 2,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "tarjeta_5",
+            "name": "tarjeta_3",
             "queries": [
               {
                 "name": "main_query",
@@ -163,83 +90,15 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 5,
-            "width": 3,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "barras_6",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp01",
-                  "fields": [
-                    {
-                      "name": "segmento",
-                      "expression": "`segmento`"
-                    },
-                    {
-                      "name": "no_llegada_pct",
-                      "expression": "`no_llegada_pct`"
-                    },
-                    {
-                      "name": "periodo",
-                      "expression": "`periodo`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 3,
-              "widgetType": "bar",
-              "encodings": {
-                "x": {
-                  "fieldName": "segmento",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Segmento"
-                },
-                "y": {
-                  "fieldName": "no_llegada_pct",
-                  "scale": {
-                    "type": "quantitative"
-                  },
-                  "displayName": "% No-llegada"
-                },
-                "color": {
-                  "fieldName": "periodo",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Periodo"
-                }
-              },
-              "mark": {
-                "layout": "group"
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "EXP-01 · % de no-llegada por segmento"
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 8,
-            "width": 3,
-            "height": 7
-          }
-        },
-        {
-          "widget": {
-            "name": "lineas_7",
+            "name": "lineas_4",
             "queries": [
               {
                 "name": "main_query",
@@ -296,9 +155,9 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 8,
-            "width": 3,
+            "width": 6,
             "height": 7
           }
         }

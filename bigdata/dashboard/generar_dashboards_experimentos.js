@@ -38,14 +38,13 @@ const promedios = exp => `SELECT escenario, ROUND(AVG(segundos), 3) AS promedio_
 // ---------------------------------------------------------------- dashboards
 function dashboard(def) {
   datasets = []; n = 0;
-  const bi = def.bi(), bd = def.bd();
+  const bd = def.bd();
   const pagina = [
-    texto([`## ${def.alumno} · ${def.bi.id} y ${def.bd.id}`, 'Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.'], P(0, 0, 6, 2)),
-    texto(bi.texto, P(0, 2, 3, 3)), texto(bd.texto, P(3, 2, 3, 3)),
-    bi.tarjeta(P(0, 5, 3, 3)), bd.tarjeta(P(3, 5, 3, 3)),
-    bi.grafico(P(0, 8, 3, 7)), bd.grafico(P(3, 8, 3, 7)),
-  ];
-  return { datasets, pages: [{ name: 'experimentos', displayName: `Experimentos ${def.bi.id} y ${def.bd.id}`, layout: pagina }] };
+    texto([, 'Experimento de Big Data. Datos: última ejecución del Job de experimentos (tunki_gold.experimentos).'], P(0, 0, 6, 2)),
+    texto(bd.texto, P(0, 2, 6, 3)),
+    bd.tarjeta(P(0, 5, 6, 3)),
+    bd.grafico(P(0, 8, 6, 7)),
+  ];  return { datasets, pages: [{ name: 'experimentos', displayName: def.bd.id, layout: pagina }] };
 }
 const T = (exp, tipo, obj, ind, res) => [`## ${exp} · ${tipo}`, `**Objetivo:** ${obj}`, `**Indicador:** ${ind}`, `**Resultado:** ${res}`];
 
