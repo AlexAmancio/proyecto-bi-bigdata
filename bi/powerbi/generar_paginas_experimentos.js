@@ -121,7 +121,7 @@ function graficoVisual(e, nombre, posicion) {
       } },
       objects: {
         labels: [{ properties: { show: { expr: { Literal: { Value: 'true' } } } } }],
-        general: [{ properties: { title: [{ properties: { show: { expr: { Literal: { Value: 'true' } } }, text: { expr: { Literal: { Value: `'${nombre}'` } } } } }] } }],
+        title: [{ properties: { show: { expr: { Literal: { Value: 'true' } } }, text: { expr: { Literal: { Value: `'${nombre}'` } } } } }],
       },
     },
     filterConfig: { filters: [{

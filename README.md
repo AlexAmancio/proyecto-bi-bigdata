@@ -600,7 +600,9 @@ powershell -ExecutionPolicy Bypass -File biexperimentosexperimentos_bi.ps1 -Expe
 powershell -ExecutionPolicy Bypass -File biexperimentosexperimentos_bi.ps1 -Experimento EXP05
 ```
 
-Los resultados quedan en [`bi/experimentos/resultados/`](bi/experimentos/resultados). Una réplica del 01/12/2026 dio valores cercanos a los originales (EXP-02: 3.12 s con 15 000 estadías; EXP-03: los mismos 14 registros detectados).
+Los resultados quedan en [`bi/experimentos/resultados/`](bi/experimentos/resultados).
+
+**Dashboards de experimentos:** en **Databricks**, cinco dashboards (`Tunki Lodge - Experimento EXP-BD-01` a `EXP-BD-05`), uno por integrante, con su experimento de Big Data. En **Power BI** (`bi/powerbi/TunkiLodge_BI.pbip`), el reporte tiene 8 páginas: 3 de indicadores y 5 de experimentos de BI (`EXP-01` a `EXP-05`), cada una con su texto y su gráfico. El informe incluye las capturas de los dashboards de Databricks en el capítulo IV. Una réplica del 01/12/2026 dio valores cercanos a los originales (EXP-02: 3.12 s con 15 000 estadías; EXP-03: los mismos 14 registros detectados).
 
 **Responsables:**
 

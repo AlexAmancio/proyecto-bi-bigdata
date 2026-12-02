@@ -90,29 +90,23 @@
           }
         }
       ],
-      "general": [
+      "title": [
         {
           "properties": {
-            "title": [
-              {
-                "properties": {
-                  "show": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "true"
-                      }
-                    }
-                  },
-                  "text": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'Registros afectados y pasos en ERROR por escenario'"
-                      }
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
-            ]
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Registros afectados y pasos en ERROR por escenario'"
+                }
+              }
+            }
           }
         }
       ]
