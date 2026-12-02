@@ -42,7 +42,7 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-BD-02 · Big Data\n",
+                "## EXP-BD-02\n",
                 "**Objetivo:** comparar CSV y Delta en tiempo de lectura y espacio en disco.\n",
                 "**Indicador:** reducción de tiempo (%) de Delta frente a CSV. Meta: Delta más rápido y más pequeño.\n",
                 "**Resultado:** −51 % de tiempo y 2 % del espacio (0.84 MB frente a 37.81 MB). Cumple.\n"
@@ -139,7 +139,7 @@
               },
               "frame": {
                 "showTitle": true,
-                "title": "EXP-BD-02 · Segundos de lectura + KPIs"
+                "title": "EXP-BD-02 Segundos de lectura + KPIs"
               }
             }
           },
