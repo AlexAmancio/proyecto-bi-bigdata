@@ -1,0 +1,393 @@
+{
+  "datasets": [
+    {
+      "name": "exp04",
+      "displayName": "EXP-04 SQL frente a Power BI",
+      "queryLines": [
+        "SELECT * FROM VALUES ('Reservas 2024-2026', '9 036', '9 036', '0'), ('% cancelación (todo el periodo)', '6.2 %', '6.2 %', '0'), ('% no-show (todo el periodo)', '3.4 %', '3.4 %', '0'), ('Reservas ene-oct 2025 a 2026', '2 909 a 2 179 (-25.1 %)', '2 909 a 2 179 (-25.1 %)', '0'), ('% cancelación 2025 a 2026', '5.0 % a 10.0 %', '5.0 % a 10.0 %', '0'), ('% no-show 2025 a 2026', '3.1 % a 4.3 %', '3.1 % a 4.3 %', '0'), ('Ingreso por estadía 2025 a 2026', 'S/ 705 a S/ 721', 'S/ 705 a S/ 721', '0') AS t(indicador, valor_sql, valor_power_bi, diferencia)"
+      ]
+    },
+    {
+      "name": "exp04_dif",
+      "displayName": "EXP-04 diferencia",
+      "queryLines": [
+        "SELECT * FROM VALUES (0) AS t(diferencia_max)"
+      ]
+    },
+    {
+      "name": "exp_bd04",
+      "displayName": "EXP-BD-04 estrategias de limpieza",
+      "queryLines": [
+        "SELECT * FROM VALUES ('Sin limpiar', 0.4), ('na.drop() total', 0.29), ('Reglas de calidad', 0.15) AS t(estrategia, desvio_pp)"
+      ]
+    },
+    {
+      "name": "exp_bd04_reg",
+      "displayName": "EXP-BD-04 desvío con reglas",
+      "queryLines": [
+        "SELECT * FROM VALUES (0.15) AS t(desvio_reglas)"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "experimentos",
+      "displayName": "Experimentos EXP-04 y EXP-BD-04",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_1",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Racchumi Julon, Yeremi Adrian · EXP-04 y EXP-BD-04\n",
+                "Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "texto_2",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## EXP-04 · BI\n",
+                "**Objetivo:** verificar que Power BI muestra los mismos indicadores que SQL sobre el datamart.\n",
+                "**Indicador:** diferencia = valor SQL − valor Power BI. Meta: 0 en todos.\n",
+                "**Resultado:** 0 en los 7 indicadores. Cumple.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "texto_3",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## EXP-BD-04 · Big Data\n",
+                "**Objetivo:** comparar las reglas de calidad con eliminar toda fila con nulos (na.drop).\n",
+                "**Indicador:** desvío del % de no-llegada del lote limpio frente a los datos reales (pp). Meta: menor desvío con las reglas.\n",
+                "**Resultado:** 0.15 pp con reglas frente a 0.29 pp con na.drop(). Cumple. Datos de la ejecución del 27/11/2026.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tarjeta_4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp04_dif",
+                  "fields": [
+                    {
+                      "name": "diferencia_max",
+                      "expression": "`diferencia_max`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "diferencia_max",
+                  "displayName": "Diferencia máxima SQL − Power BI"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Diferencia máxima SQL − Power BI"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tarjeta_5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp_bd04_reg",
+                  "fields": [
+                    {
+                      "name": "desvio_reglas",
+                      "expression": "`desvio_reglas`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "desvio_reglas",
+                  "displayName": "Desvío con reglas de calidad (pp)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Desvío con reglas de calidad (pp)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp04",
+                  "fields": [
+                    {
+                      "name": "indicador",
+                      "expression": "`indicador`"
+                    },
+                    {
+                      "name": "valor_sql",
+                      "expression": "`valor_sql`"
+                    },
+                    {
+                      "name": "valor_power_bi",
+                      "expression": "`valor_power_bi`"
+                    },
+                    {
+                      "name": "diferencia",
+                      "expression": "`diferencia`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "indicador",
+                    "displayName": "Indicador",
+                    "title": "Indicador",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "valor_sql",
+                    "displayName": "SQL (hotel_dw)",
+                    "title": "SQL (hotel_dw)",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "valor_power_bi",
+                    "displayName": "Power BI",
+                    "title": "Power BI",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "diferencia",
+                    "displayName": "Diferencia",
+                    "title": "Diferencia",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  }
+                ]
+              },
+              "invisibleColumns": [],
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
+              "frame": {
+                "showTitle": true,
+                "title": "EXP-04 · SQL frente a Power BI"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "barras_7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp_bd04",
+                  "fields": [
+                    {
+                      "name": "estrategia",
+                      "expression": "`estrategia`"
+                    },
+                    {
+                      "name": "desvio_pp",
+                      "expression": "`desvio_pp`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "estrategia",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Estrategia"
+                },
+                "y": {
+                  "fieldName": "desvio_pp",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Desvío (pp)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "EXP-BD-04 · Desvío frente a los datos reales (pp)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ]
+}

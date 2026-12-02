@@ -1,0 +1,393 @@
+{
+  "datasets": [
+    {
+      "name": "exp03",
+      "displayName": "EXP-03 calidad y control de errores",
+      "queryLines": [
+        "SELECT * FROM VALUES ('1. Datos limpios', 'Ninguna', 0, '9 036 hechos; 8 pasos OK'), ('2. Con 8 estadías y 2 consumos defectuosos', 'R01, R01B, R03 a R10', 14, 'Todo detectado; llegan solo registros válidos'), ('3. Sin consumos.txt', 'Control de errores (TRY/CATCH)', 0, 'Paso 4 en ERROR; pasos 5 a 8 en OK') AS t(escenario, reglas, registros, resultado)"
+      ]
+    },
+    {
+      "name": "exp03_det",
+      "displayName": "EXP-03 detección",
+      "queryLines": [
+        "SELECT * FROM VALUES (100) AS t(deteccion_pct)"
+      ]
+    },
+    {
+      "name": "exp_bd03",
+      "displayName": "EXP-BD-03 partición",
+      "queryLines": [
+        "SELECT escenario, ROUND(AVG(segundos), 3) AS promedio_s FROM workspace.tunki_gold.experimentos WHERE experimento = 'EXP-BD-03' AND fecha_ejecucion = (SELECT MAX(fecha_ejecucion) FROM workspace.tunki_gold.experimentos) GROUP BY escenario"
+      ]
+    },
+    {
+      "name": "exp_bd03_red",
+      "displayName": "EXP-BD-03 reducción",
+      "queryLines": [
+        "SELECT ROUND(100 * (MAX(CASE WHEN escenario LIKE 'Sin%' THEN s END) - MAX(CASE WHEN escenario LIKE 'Particionada%' THEN s END)) / NULLIF(MAX(CASE WHEN escenario LIKE 'Sin%' THEN s END), 0), 0) AS reduccion_pct FROM (SELECT escenario, AVG(segundos) AS s FROM workspace.tunki_gold.experimentos WHERE experimento = 'EXP-BD-03' AND fecha_ejecucion = (SELECT MAX(fecha_ejecucion) FROM workspace.tunki_gold.experimentos) GROUP BY escenario)"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "experimentos",
+      "displayName": "Experimentos EXP-03 y EXP-BD-03",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_1",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Osorio Carbajal, Mijai · EXP-03 y EXP-BD-03\n",
+                "Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "texto_2",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## EXP-03 · BI\n",
+                "**Objetivo:** comprobar que las reglas detectan los defectos y que un error de carga no detiene el ETL.\n",
+                "**Indicador:** tasa de detección = defectos detectados / inyectados × 100. Meta: 100 %.\n",
+                "**Resultado:** 14 de 14 (100 %). Cumple.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "texto_3",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## EXP-BD-03 · Big Data\n",
+                "**Objetivo:** determinar si particionar por mes acelera una consulta que filtra un solo mes.\n",
+                "**Indicador:** reducción del tiempo de la consulta (%) con partición. Meta: menor tiempo con partición.\n",
+                "**Resultado:** −28 %, con alta variabilidad sin partición; no se justifica en tablas pequeñas.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tarjeta_4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp03_det",
+                  "fields": [
+                    {
+                      "name": "deteccion_pct",
+                      "expression": "`deteccion_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "deteccion_pct",
+                  "displayName": "Tasa de detección de defectos (%) · 14 de 14"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de detección de defectos (%) · 14 de 14"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tarjeta_5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp_bd03_red",
+                  "fields": [
+                    {
+                      "name": "reduccion_pct",
+                      "expression": "`reduccion_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "reduccion_pct",
+                  "displayName": "Reducción de tiempo con partición (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reducción de tiempo con partición (%)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp03",
+                  "fields": [
+                    {
+                      "name": "escenario",
+                      "expression": "`escenario`"
+                    },
+                    {
+                      "name": "reglas",
+                      "expression": "`reglas`"
+                    },
+                    {
+                      "name": "registros",
+                      "expression": "`registros`"
+                    },
+                    {
+                      "name": "resultado",
+                      "expression": "`resultado`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "escenario",
+                    "displayName": "Escenario",
+                    "title": "Escenario",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "reglas",
+                    "displayName": "Reglas que actuaron",
+                    "title": "Reglas que actuaron",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "registros",
+                    "displayName": "Registros",
+                    "title": "Registros",
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "right",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "resultado",
+                    "displayName": "Resultado",
+                    "title": "Resultado",
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "left",
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  }
+                ]
+              },
+              "invisibleColumns": [],
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
+              "frame": {
+                "showTitle": true,
+                "title": "EXP-03 · Escenarios probados"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "barras_7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "exp_bd03",
+                  "fields": [
+                    {
+                      "name": "escenario",
+                      "expression": "`escenario`"
+                    },
+                    {
+                      "name": "promedio_s",
+                      "expression": "`promedio_s`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "escenario",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Escenario"
+                },
+                "y": {
+                  "fieldName": "promedio_s",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Promedio (s)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "EXP-BD-03 · Segundos de la consulta de diciembre"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ]
+}
