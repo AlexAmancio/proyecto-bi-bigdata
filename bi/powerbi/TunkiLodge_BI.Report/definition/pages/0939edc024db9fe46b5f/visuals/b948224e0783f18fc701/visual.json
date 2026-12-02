@@ -90,29 +90,23 @@
           }
         }
       ],
-      "general": [
+      "title": [
         {
           "properties": {
-            "title": [
-              {
-                "properties": {
-                  "show": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "true"
-                      }
-                    }
-                  },
-                  "text": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'SQL frente a Power BI (%)'"
-                      }
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
-            ]
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SQL frente a Power BI (%)'"
+                }
+              }
+            }
           }
         }
       ]
