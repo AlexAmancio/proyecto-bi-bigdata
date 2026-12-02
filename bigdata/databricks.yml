@@ -78,3 +78,26 @@ resources:
       display_name: "Tunki Lodge - Reservas y no-llegada"
       file_path: ./dashboard/tunki_lodge.lvdash.json
       warehouse_id: ${var.warehouse_id}
+
+  # Dashboards de experimentos: uno por alumno (el de BI a la izquierda y el de Big Data a la derecha).
+  # Se generan con: node bigdata/dashboard/generar_dashboards_experimentos.js
+    exp_ayala:
+      display_name: "Tunki Lodge - Experimentos - Ayala Hernandez (EXP-01 y EXP-BD-01)"
+      file_path: ./dashboard/exp_ayala.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+    exp_bringas:
+      display_name: "Tunki Lodge - Experimentos - Bringas Veramendi (EXP-02 y EXP-BD-02)"
+      file_path: ./dashboard/exp_bringas.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+    exp_osorio:
+      display_name: "Tunki Lodge - Experimentos - Osorio Carbajal (EXP-03 y EXP-BD-03)"
+      file_path: ./dashboard/exp_osorio.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+    exp_racchumi:
+      display_name: "Tunki Lodge - Experimentos - Racchumi Julon (EXP-04 y EXP-BD-04)"
+      file_path: ./dashboard/exp_racchumi.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+    exp_valencia:
+      display_name: "Tunki Lodge - Experimentos - Valencia Amancio (EXP-05 y EXP-BD-05)"
+      file_path: ./dashboard/exp_valencia.lvdash.json
+      warehouse_id: ${var.warehouse_id}
