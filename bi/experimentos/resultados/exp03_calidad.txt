@@ -1,0 +1,20 @@
+EXP-03 - Calidad de datos y control de errores (2026-12-01 12:43)
+
+1. Datos limpios
+  Reglas que actuaron : ninguna
+  Registros afectados : 0
+  Hechos cargados     : 9036
+  Pasos               : PASO 1 OK; PASO 2 OK; PASO 3 OK; PASO 4 OK; PASO 5 OK; PASO 6 OK; PASO 7 OK; PASO 8 OK
+
+2. Con 8 estadías y 2 consumos defectuosos
+  Reglas que actuaron : R01 (1), R01B (2), R03 (1), R04 (1), R05 (1), R06 (1), R07 (1), R08 (1), R09 (4), R10 (1)
+  Registros afectados : 14
+  Hechos cargados     : 9037
+  Pasos               : PASO 1 OK; PASO 2 OK; PASO 3 OK; PASO 4 OK; PASO 5 OK; PASO 6 OK; PASO 7 OK; PASO 8 OK
+
+3. Sin consumos.txt
+  Reglas que actuaron : ninguna
+  Registros afectados : 0
+  Hechos cargados     : 9036
+  Pasos               : PASO 1 OK; PASO 2 OK; PASO 3 OK; PASO 4 ERROR; PASO 5 OK; PASO 6 OK; PASO 7 OK; PASO 8 OK
+  Mensaje del motor   : Cannot bulk load. The file "C:\txt\tunki_prueba\consumos.txt" does not exist or you don't have file access rights.

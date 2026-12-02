@@ -8,12 +8,12 @@
 # MAGIC
 # MAGIC | Código | Experimento | Pregunta | Responsable |
 # MAGIC |---|---|---|---|
-# MAGIC | EXP-BD-01 | Escalabilidad por volumen | ¿Cómo crece el tiempo de proceso al multiplicar los datos ×1 a ×300? | (asignar) |
-# MAGIC | EXP-BD-02 | Formato CSV frente a Delta | ¿Cuánto mejora la lectura y el espacio con Delta Lake? | (asignar) |
-# MAGIC | EXP-BD-03 | Tabla particionada frente a no particionada | ¿Cuánto acelera particionar por mes una consulta filtrada? | (asignar) |
-# MAGIC | EXP-BD-04 | Estrategia de limpieza | ¿Qué pasa con la calidad si se borra todo nulo (`na.drop`) en vez de aplicar reglas? | (asignar) |
-# MAGIC | EXP-BD-05 | Spark SQL frente a API de DataFrames | ¿Hay diferencia de rendimiento entre ambas formas de consultar? | (asignar) |
-# MAGIC | EXP-BD-06 | Número de particiones | ¿Cómo afecta `repartition` (1, 4, 16, 64) al tiempo de una agregación? | (asignar) |
+# MAGIC | EXP-BD-01 | Escalabilidad por volumen | ¿Cómo crece el tiempo de proceso al multiplicar los datos ×1 a ×300? | Ayala Hernandez, Gerardo |
+# MAGIC | EXP-BD-02 | Formato CSV frente a Delta | ¿Cuánto mejora la lectura y el espacio con Delta Lake? | Bringas Veramendi, Julio Cesar Ricardo |
+# MAGIC | EXP-BD-03 | Tabla particionada frente a no particionada | ¿Cuánto acelera particionar por mes una consulta filtrada? | Osorio Carbajal, Mijai |
+# MAGIC | EXP-BD-04 | Estrategia de limpieza | ¿Qué pasa con la calidad si se borra todo nulo (`na.drop`) en vez de aplicar reglas? | Racchumi Julon, Yeremi Adrian |
+# MAGIC | EXP-BD-05 | Spark SQL frente a API de DataFrames | ¿Hay diferencia de rendimiento entre ambas formas de consultar? | Valencia Amancio, Alex |
+# MAGIC | EXP-BD-06 | Número de particiones | ¿Cómo afecta `repartition` (1, 4, 16, 64) al tiempo de una agregación? | Todo el equipo (adicional) |
 # MAGIC
 # MAGIC **Condiciones comunes:** Databricks Free Edition, cómputo serverless (no se controla el número de nodos),
 # MAGIC mismos datos de origen, misma tasa de errores (3 %). La primera repetición puede ser más lenta (arranque en frío);
