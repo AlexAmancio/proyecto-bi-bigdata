@@ -1,0 +1,50 @@
+table exp_datos
+	lineageTag: 4c30c424-fdd4-dfe5-ec57-eb918705181f
+
+	column Experimento
+		dataType: string
+		lineageTag: fde053ed-4567-8ddd-ef72-5e3993117352
+		summarizeBy: none
+		sourceColumn: Experimento
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: ac9dcd28-e05a-c5b9-c78b-706347059b2e
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Categoria
+		dataType: string
+		lineageTag: 3653244a-441f-6747-4c2c-aa90078d5f62
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Serie
+		dataType: string
+		lineageTag: aed0c644-4ab3-cae0-3d27-1719cb0c68ea
+		summarizeBy: none
+		sourceColumn: Serie
+
+	column Valor
+		dataType: double
+		formatString: 0.00
+		lineageTag: 47526296-5ad5-90c5-80bd-11acb5055ed8
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Unidad
+		dataType: string
+		lineageTag: 3f149442-8604-72c4-1ec9-7e5553b44b99
+		summarizeBy: none
+		sourceColumn: Unidad
+
+	partition exp_datos = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Experimento = text, Orden = Int64.Type, Categoria = text, Serie = text, Valor = number, Unidad = text], {{"EXP-01", 1, "Lejana", "2024-2026", 15.2, "%"}, {"EXP-01", 2, "Extranjero", "2024-2026", 14.6, "%"}, {"EXP-01", 3, "Lima", "2024-2026", 8.6, "%"}, {"EXP-01", 4, "Cercana", "2024-2026", 4.5, "%"}, {"EXP-01", 5, "Efectivo", "2024-2026", 13.5, "%"}, {"EXP-01", 6, "Tarjeta", "2024-2026", 8.3, "%"}, {"EXP-01", 7, "Transferencia", "2024-2026", 6.8, "%"}, {"EXP-01", 8, "Lejana", "Solo 2026", 21.5, "%"}, {"EXP-01", 9, "Extranjero", "Solo 2026", 20.5, "%"}, {"EXP-01", 10, "Lima", "Solo 2026", 12, "%"}, {"EXP-01", 11, "Cercana", "Solo 2026", 6.9, "%"}, {"EXP-01", 12, "Efectivo", "Solo 2026", 19.8, "%"}, {"EXP-01", 13, "Tarjeta", "Solo 2026", 12.4, "%"}, {"EXP-01", 14, "Transferencia", "Solo 2026", 7.7, "%"}, {"EXP-02", 1, "01 · 500", "23/10/2026", 0.67, "s"}, {"EXP-02", 2, "02 · 1 500", "23/10/2026", 0.93, "s"}, {"EXP-02", 3, "03 · 3 000", "23/10/2026", 1.43, "s"}, {"EXP-02", 4, "04 · 5 000", "23/10/2026", 2.52, "s"}, {"EXP-02", 5, "05 · 8 000", "23/10/2026", 2.69, "s"}, {"EXP-02", 6, "06 · 9 036", "23/10/2026", 2.44, "s"}, {"EXP-02", 7, "07 · 15 000", "23/10/2026", 3.46, "s"}, {"EXP-02", 8, "01 · 500", "01/12/2026", 0.78, "s"}, {"EXP-02", 9, "02 · 1 500", "01/12/2026", 0.98, "s"}, {"EXP-02", 10, "03 · 3 000", "01/12/2026", 1.75, "s"}, {"EXP-02", 11, "04 · 5 000", "01/12/2026", 2.54, "s"}, {"EXP-02", 12, "05 · 8 000", "01/12/2026", 2.63, "s"}, {"EXP-02", 13, "06 · 9 036", "01/12/2026", 2.37, "s"}, {"EXP-02", 14, "07 · 15 000", "01/12/2026", 3.12, "s"}, {"EXP-03", 1, "1. Datos limpios", "Registros afectados", 0, "registros"}, {"EXP-03", 2, "2. Con defectos", "Registros afectados", 14, "registros"}, {"EXP-03", 3, "3. Sin consumos.txt", "Registros afectados", 0, "registros"}, {"EXP-03", 4, "1. Datos limpios", "Pasos en ERROR", 0, "pasos"}, {"EXP-03", 5, "2. Con defectos", "Pasos en ERROR", 0, "pasos"}, {"EXP-03", 6, "3. Sin consumos.txt", "Pasos en ERROR", 1, "pasos"}, {"EXP-04", 1, "Cancelación 2024-2026", "SQL", 6.2, "%"}, {"EXP-04", 2, "Cancelación 2024-2026", "Power BI", 6.2, "%"}, {"EXP-04", 3, "No-show 2024-2026", "SQL", 3.4, "%"}, {"EXP-04", 4, "No-show 2024-2026", "Power BI", 3.4, "%"}, {"EXP-04", 5, "Cancelación 2026", "SQL", 10, "%"}, {"EXP-04", 6, "Cancelación 2026", "Power BI", 10, "%"}, {"EXP-04", 7, "No-show 2026", "SQL", 4.3, "%"}, {"EXP-04", 8, "No-show 2026", "Power BI", 4.3, "%"}, {"EXP-05", 1, "01 · 9 036 estadías", "NOT EXISTS", 1.12, "s"}, {"EXP-05", 2, "01 · 9 036 estadías", "NOT IN", 18.23, "s"}, {"EXP-05", 3, "02 · 15 000 estadías", "NOT EXISTS", 1.64, "s"}, {"EXP-05", 4, "02 · 15 000 estadías", "NOT IN", 27.68, "s"}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

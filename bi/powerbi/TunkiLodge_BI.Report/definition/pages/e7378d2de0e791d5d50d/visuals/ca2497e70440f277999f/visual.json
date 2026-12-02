@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.3.0/schema.json",
-  "name": "13d8e69cb2b6a8c6b746",
+  "name": "ca2497e70440f277999f",
   "position": {
     "x": 20,
-    "y": 20,
+    "y": 15,
     "z": 1000,
     "width": 1240,
-    "height": 680,
+    "height": 270,
     "tabOrder": 1000
   },
   "visual": {
@@ -22,18 +22,7 @@
                     "value": "EXP-02",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "20pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt"
+                      "fontSize": "18pt"
                     }
                   }
                 ]
@@ -44,25 +33,14 @@
                     "value": "Objetivo: ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt"
                     }
                   },
                   {
                     "value": "medir cómo crece el tiempo del ETL al aumentar el volumen de estadías.",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt"
+                      "fontSize": "11pt"
                     }
                   }
                 ]
@@ -73,25 +51,14 @@
                     "value": "Indicador: ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt"
                     }
                   },
                   {
                     "value": "duración total del ETL (s) por lote. Meta: < 5 s con 15 000 estadías y crecimiento casi lineal.",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt"
+                      "fontSize": "11pt"
                     }
                   }
                 ]
@@ -102,14 +69,14 @@
                     "value": "Resultado: ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt"
                     }
                   },
                   {
                     "value": "3.46 s con 15 000 estadías (23/10/2026) y 3.12 s en la réplica del 01/12/2026. Cumple.",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt"
                     }
                   }
                 ]
@@ -117,43 +84,10 @@
               {
                 "textRuns": [
                   {
-                    "value": " ",
+                    "value": "Datos: Duración por lote (23/10/2026): 500 → 0.67 s; 1 500 → 0.93 s; 3 000 → 1.43 s; 5 000 → 2.52 s; 8 000 → 2.69 s; 9 036 → 2.44 s; 15 000 → 3.46 s.",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "6pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Datos",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Duración por lote (23/10/2026): 500 → 0.67 s; 1 500 → 0.93 s; 3 000 → 1.43 s; 5 000 → 2.52 s; 8 000 → 2.69 s; 9 036 → 2.44 s; 15 000 → 3.46 s.",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "6pt"
+                      "fontSize": "10pt"
                     }
                   }
                 ]
@@ -164,14 +98,14 @@
                     "value": "Evidencia: ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontSize": "10pt"
                     }
                   },
                   {
                     "value": "experimentos_bi.ps1 y exp02_resumen.txt (bi/experimentos/resultados).",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "12pt"
+                      "fontSize": "10pt"
                     }
                   }
                 ]
