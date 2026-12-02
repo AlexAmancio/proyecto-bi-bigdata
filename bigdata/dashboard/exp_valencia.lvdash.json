@@ -42,7 +42,7 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-BD-05 · Big Data\n",
+                "## EXP-BD-05\n",
                 "**Objetivo:** comprobar si escribir la consulta en Spark SQL o con DataFrames cambia el rendimiento.\n",
                 "**Indicador:** diferencia de tiempo entre ambas formas (%). Meta: tiempos equivalentes (mismo plan en Catalyst).\n",
                 "**Resultado:** 0.56 s frente a 0.43 s; la diferencia se atribuye a la caché.\n"

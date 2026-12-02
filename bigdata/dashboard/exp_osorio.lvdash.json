@@ -42,7 +42,7 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-BD-03 · Big Data\n",
+                "## EXP-BD-03\n",
                 "**Objetivo:** determinar si particionar por mes acelera una consulta que filtra un solo mes.\n",
                 "**Indicador:** reducción del tiempo de la consulta (%) con partición. Meta: menor tiempo con partición.\n",
                 "**Resultado:** −28 %, con alta variabilidad sin partición; no se justifica en tablas pequeñas.\n"

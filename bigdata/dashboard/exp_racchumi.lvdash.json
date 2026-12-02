@@ -42,7 +42,7 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-BD-04 · Big Data\n",
+                "## EXP-BD-04\n",
                 "**Objetivo:** comparar las reglas de calidad con eliminar toda fila con nulos (na.drop).\n",
                 "**Indicador:** desvío del % de no-llegada del lote limpio frente a los datos reales (pp). Meta: menor desvío con las reglas.\n",
                 "**Resultado:** 0.15 pp con reglas frente a 0.29 pp con na.drop(). Cumple. Datos de la ejecución del 27/11/2026.\n"

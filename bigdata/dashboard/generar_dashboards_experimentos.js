@@ -46,7 +46,7 @@ function dashboard(def) {
     bd.grafico(P(0, 8, 6, 7)),
   ];  return { datasets, pages: [{ name: 'experimentos', displayName: def.bd.id, layout: pagina }] };
 }
-const T = (exp, tipo, obj, ind, res) => [`## ${exp} · ${tipo}`, `**Objetivo:** ${obj}`, `**Indicador:** ${ind}`, `**Resultado:** ${res}`];
+const T = (exp, tipo, obj, ind, res) => [`## ${exp}`, `**Objetivo:** ${obj}`, `**Indicador:** ${ind}`, `**Resultado:** ${res}`];
 
 const defs = [
   { archivo: 'exp_ayala', nombre: 'Experimentos - Ayala Hernandez (EXP-01 y EXP-BD-01)', alumno: 'Ayala Hernandez, Gerardo', bi: { id: 'EXP-01' }, bd: { id: 'EXP-BD-01' },

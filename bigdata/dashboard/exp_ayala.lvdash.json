@@ -42,7 +42,7 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-BD-01 · Big Data\n",
+                "## EXP-BD-01\n",
                 "**Objetivo:** medir cómo escala el procesamiento en Spark al multiplicar el volumen de ×1 a ×300.\n",
                 "**Indicador:** crecimiento = tiempo de limpieza + KPIs con ×300 / con ×1. Meta: < 300 y < 10 s.\n",
                 "**Resultado:** 1.44 (de 2.37 s a 3.41 s). Cumple.\n"
