@@ -1,20 +1,6 @@
 {
   "datasets": [
     {
-      "name": "exp05",
-      "displayName": "EXP-05 NOT EXISTS frente a NOT IN",
-      "queryLines": [
-        "SELECT * FROM VALUES ('9 036', 'NOT EXISTS', 1.12), ('9 036', 'NOT IN', 18.23), ('15 000', 'NOT EXISTS', 1.64), ('15 000', 'NOT IN', 27.68) AS t(lote, variante, paso6_s)"
-      ]
-    },
-    {
-      "name": "exp05_red",
-      "displayName": "EXP-05 reducción",
-      "queryLines": [
-        "SELECT * FROM VALUES (94) AS t(reduccion_pct)"
-      ]
-    },
-    {
       "name": "exp_bd05",
       "displayName": "EXP-BD-05 Spark SQL frente a DataFrames",
       "queryLines": [
@@ -32,15 +18,15 @@
   "pages": [
     {
       "name": "experimentos",
-      "displayName": "Experimentos EXP-05 y EXP-BD-05",
+      "displayName": "EXP-BD-05",
       "layout": [
         {
           "widget": {
             "name": "texto_1",
             "multilineTextboxSpec": {
               "lines": [
-                "## Valencia Amancio, Alex · EXP-05 y EXP-BD-05\n",
-                "Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.\n"
+                null,
+                "Experimento de Big Data. Datos: última ejecución del Job de experimentos (tunki_gold.experimentos).\n"
               ]
             }
           },
@@ -56,25 +42,6 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-05 · BI\n",
-                "**Objetivo:** medir el efecto de escribir las reglas R08 y R09 con NOT EXISTS en lugar de NOT IN.\n",
-                "**Indicador:** reducción del paso de calidad (%) = (t NOT IN − t NOT EXISTS) / t NOT IN × 100. Meta: ≥ 50 %.\n",
-                "**Resultado:** 94 % (18.23 s a 1.12 s con 9 036 estadías). Cumple.\n"
-              ]
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "texto_3",
-            "multilineTextboxSpec": {
-              "lines": [
                 "## EXP-BD-05 · Big Data\n",
                 "**Objetivo:** comprobar si escribir la consulta en Spark SQL o con DataFrames cambia el rendimiento.\n",
                 "**Indicador:** diferencia de tiempo entre ambas formas (%). Meta: tiempos equivalentes (mismo plan en Catalyst).\n",
@@ -83,55 +50,15 @@
             }
           },
           "position": {
-            "x": 3,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "tarjeta_4",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp05_red",
-                  "fields": [
-                    {
-                      "name": "reduccion_pct",
-                      "expression": "`reduccion_pct`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "widgetType": "counter",
-              "encodings": {
-                "value": {
-                  "fieldName": "reduccion_pct",
-                  "displayName": "Reducción del paso de calidad (%)"
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "Reducción del paso de calidad (%)"
-              }
-            }
-          },
-          "position": {
             "x": 0,
-            "y": 5,
-            "width": 3,
+            "y": 2,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "tarjeta_5",
+            "name": "tarjeta_3",
             "queries": [
               {
                 "name": "main_query",
@@ -163,83 +90,15 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 5,
-            "width": 3,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "barras_6",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp05",
-                  "fields": [
-                    {
-                      "name": "lote",
-                      "expression": "`lote`"
-                    },
-                    {
-                      "name": "paso6_s",
-                      "expression": "`paso6_s`"
-                    },
-                    {
-                      "name": "variante",
-                      "expression": "`variante`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 3,
-              "widgetType": "bar",
-              "encodings": {
-                "x": {
-                  "fieldName": "lote",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Lote (estadías)"
-                },
-                "y": {
-                  "fieldName": "paso6_s",
-                  "scale": {
-                    "type": "quantitative"
-                  },
-                  "displayName": "Paso de calidad (s)"
-                },
-                "color": {
-                  "fieldName": "variante",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Forma de la regla"
-                }
-              },
-              "mark": {
-                "layout": "group"
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "EXP-05 · Paso de calidad (s) según la forma de la regla"
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 8,
-            "width": 3,
-            "height": 7
-          }
-        },
-        {
-          "widget": {
-            "name": "barras_7",
+            "name": "barras_4",
             "queries": [
               {
                 "name": "main_query",
@@ -285,9 +144,9 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 8,
-            "width": 3,
+            "width": 6,
             "height": 7
           }
         }

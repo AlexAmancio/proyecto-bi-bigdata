@@ -1,20 +1,6 @@
 {
   "datasets": [
     {
-      "name": "exp02",
-      "displayName": "EXP-02 rendimiento del ETL",
-      "queryLines": [
-        "SELECT * FROM VALUES (500, 0.67, '23/10/2026'), (1500, 0.93, '23/10/2026'), (3000, 1.43, '23/10/2026'), (5000, 2.52, '23/10/2026'), (8000, 2.69, '23/10/2026'), (9036, 2.44, '23/10/2026'), (15000, 3.46, '23/10/2026'), (500, 0.78, '01/12/2026'), (1500, 0.98, '01/12/2026'), (3000, 1.75, '01/12/2026'), (5000, 2.54, '01/12/2026'), (8000, 2.63, '01/12/2026'), (9036, 2.37, '01/12/2026'), (15000, 3.12, '01/12/2026') AS t(lote, segundos, serie)"
-      ]
-    },
-    {
-      "name": "exp02_meta",
-      "displayName": "EXP-02 con 15 000",
-      "queryLines": [
-        "SELECT * FROM VALUES (3.46) AS t(segundos_15000)"
-      ]
-    },
-    {
       "name": "exp_bd02",
       "displayName": "EXP-BD-02 CSV frente a Delta",
       "queryLines": [
@@ -32,15 +18,15 @@
   "pages": [
     {
       "name": "experimentos",
-      "displayName": "Experimentos EXP-02 y EXP-BD-02",
+      "displayName": "EXP-BD-02",
       "layout": [
         {
           "widget": {
             "name": "texto_1",
             "multilineTextboxSpec": {
               "lines": [
-                "## Bringas Veramendi, Julio Cesar Ricardo · EXP-02 y EXP-BD-02\n",
-                "Experimentos del alumno: el de BI (SQL Server y Power BI, a la izquierda) y el de Big Data (Databricks, a la derecha). Big Data: última ejecución del Job de experimentos (tunki_gold.experimentos). BI: resultados de bi/experimentos.\n"
+                null,
+                "Experimento de Big Data. Datos: última ejecución del Job de experimentos (tunki_gold.experimentos).\n"
               ]
             }
           },
@@ -56,25 +42,6 @@
             "name": "texto_2",
             "multilineTextboxSpec": {
               "lines": [
-                "## EXP-02 · BI\n",
-                "**Objetivo:** medir cómo crece el tiempo del ETL al aumentar el volumen de estadías.\n",
-                "**Indicador:** duración total del ETL (s) por lote. Meta: < 5 s con 15 000 estadías y crecimiento casi lineal.\n",
-                "**Resultado:** 3.46 s con 15 000 estadías (30 veces más datos, 5 veces más tiempo). Cumple.\n"
-              ]
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "texto_3",
-            "multilineTextboxSpec": {
-              "lines": [
                 "## EXP-BD-02 · Big Data\n",
                 "**Objetivo:** comparar CSV y Delta en tiempo de lectura y espacio en disco.\n",
                 "**Indicador:** reducción de tiempo (%) de Delta frente a CSV. Meta: Delta más rápido y más pequeño.\n",
@@ -83,55 +50,15 @@
             }
           },
           "position": {
-            "x": 3,
-            "y": 2,
-            "width": 3,
-            "height": 3
-          }
-        },
-        {
-          "widget": {
-            "name": "tarjeta_4",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp02_meta",
-                  "fields": [
-                    {
-                      "name": "segundos_15000",
-                      "expression": "`segundos_15000`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "widgetType": "counter",
-              "encodings": {
-                "value": {
-                  "fieldName": "segundos_15000",
-                  "displayName": "Duración del ETL con 15 000 estadías (s)"
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "Duración del ETL con 15 000 estadías (s)"
-              }
-            }
-          },
-          "position": {
             "x": 0,
-            "y": 5,
-            "width": 3,
+            "y": 2,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "tarjeta_5",
+            "name": "tarjeta_3",
             "queries": [
               {
                 "name": "main_query",
@@ -163,80 +90,15 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 5,
-            "width": 3,
+            "width": 6,
             "height": 3
           }
         },
         {
           "widget": {
-            "name": "lineas_6",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "exp02",
-                  "fields": [
-                    {
-                      "name": "lote",
-                      "expression": "`lote`"
-                    },
-                    {
-                      "name": "segundos",
-                      "expression": "`segundos`"
-                    },
-                    {
-                      "name": "serie",
-                      "expression": "`serie`"
-                    }
-                  ],
-                  "disaggregated": true
-                }
-              }
-            ],
-            "spec": {
-              "version": 3,
-              "widgetType": "line",
-              "encodings": {
-                "x": {
-                  "fieldName": "lote",
-                  "scale": {
-                    "type": "quantitative"
-                  },
-                  "displayName": "Lote (estadías)"
-                },
-                "y": {
-                  "fieldName": "segundos",
-                  "scale": {
-                    "type": "quantitative"
-                  },
-                  "displayName": "Segundos"
-                },
-                "color": {
-                  "fieldName": "serie",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Ejecución"
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": "EXP-02 · Duración del ETL según el lote"
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 8,
-            "width": 3,
-            "height": 7
-          }
-        },
-        {
-          "widget": {
-            "name": "barras_7",
+            "name": "barras_4",
             "queries": [
               {
                 "name": "main_query",
@@ -282,9 +144,9 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 8,
-            "width": 3,
+            "width": 6,
             "height": 7
           }
         }
